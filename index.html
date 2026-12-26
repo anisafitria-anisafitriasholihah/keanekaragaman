@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siapakah Aku? — Ayo Jelajahi Alam Sekitar!</title>
+<meta name="claude:search" content="Kuis interaktif untuk anak SD kelas 5 tentang keanekaragaman hayati. Siswa membaca ciri-ciri lalu memilih gambar hewan atau tumbuhan yang tepat dari 6 soal dan mendapat skor. Bertema bawah laut yang ceria dengan gelembung, hiu, dan terumbu karang. Mirip lembar kerja interaktif ala Genially.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#04508f;--sea:#0aa5d8;--sun:#ffd23f;--coral:#ff6b6b;--ok:#2ecc71;--no:#e74c3c;--ink:#08324f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Fredoka','Nunito','Trebuchet MS',sans-serif;color:var(--ink);background:linear-gradient(180deg,#7be0ff 0%,#1cb5e8 35%,#0675b8 70%,#04508f 100%)}
+#sea{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bub{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff9,#fff2 60%,#fff0);border:2px solid #ffffff88;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) translateX(20px)}}
+.shark{position:absolute;top:14%;left:-150px;width:90px;animation:swim 26s linear infinite}
+@keyframes swim{to{transform:translateX(calc(100vw + 300px))}}
+.floor{position:absolute;bottom:0;left:0;width:100%;height:60px}
+.wrap{position:fixed;inset:0;z-index:1}
+.stage{position:absolute;left:0;top:0;width:800px;height:450px;transform-origin:0 0;display:flex;align-items:center;justify-content:center;padding:8px 16px}
+.page{display:none;width:100%;text-align:center;animation:pop .45s ease}
+.page.on{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+.panel{background:#ffffffee;border:4px solid #fff;border-radius:22px;padding:10px 20px;box-shadow:0 8px 0 #04508f55,0 16px 30px #0003}
+h1{font-size:54px;line-height:1;color:#fff;font-weight:700;text-shadow:0 5px 0 var(--deep),0 9px 16px #0005}
+.sub{display:inline-block;margin:8px 0 4px;background:var(--sun);color:var(--ink);font-weight:600;font-size:17px;padding:4px 18px;border-radius:99px;box-shadow:0 3px 0 #c99a00}
+.tag{color:#fff;font-weight:500;font-size:15px;text-shadow:0 2px 6px #0006}
+.hero{font-size:62px;margin:4px 0;display:flex;justify-content:center;gap:10px;align-items:flex-end}
+.hero span{animation:bob 2.4s ease-in-out infinite}
+.hero span:nth-child(2){animation-delay:.4s}.hero span:nth-child(3){animation-delay:.8s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+.btn{font-family:inherit;font-weight:700;font-size:22px;color:#fff;background:linear-gradient(#ff8a5c,#ff4f6d);border:4px solid #fff;border-radius:99px;padding:5px 36px;margin-top:8px;cursor:pointer;box-shadow:0 6px 0 #b02a48,0 12px 18px #0004;transition:transform .15s,box-shadow .15s;animation:pulse 1.8s ease-in-out infinite}
+.btn:hover,.btn:focus-visible{transform:translateY(-4px) scale(1.07) rotate(-1.5deg);box-shadow:0 10px 0 #b02a48,0 18px 24px #0004;outline:none}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 #b02a48}
+@keyframes pulse{50%{filter:brightness(1.12)}}
+.btn.green{background:linear-gradient(#4ee08a,#1fa75a);box-shadow:0 6px 0 #137a3f,0 12px 18px #0004}
+.btn.green:hover{box-shadow:0 10px 0 #137a3f,0 18px 24px #0004}
+h2{font-size:22px;color:var(--deep);margin-bottom:4px}
+.box{text-align:left;border-radius:14px;padding:6px 14px;margin:5px 0;font-size:14.5px;line-height:1.35}
+.box b{display:block;font-size:1.1em;margin-bottom:2px}
+.b1{background:#e3f8ff;border:3px dashed var(--sea)}.b2{background:#fff6d6;border:3px dashed #f0b400}
+.top{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px;font-weight:700;font-size:15px}
+.pill{background:#fff;border:4px solid var(--sea);border-radius:99px;padding:0 14px;border-width:3px;box-shadow:0 3px 0 #04508f55}
+.bar{height:9px;background:#ffffff66;border-radius:99px;overflow:hidden;margin-bottom:6px;border:3px solid #fff}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),#ff9f1c);transition:width .5s}
+.clue{background:#fff;border:4px solid var(--sun);border-radius:18px;padding:6px 16px;font-size:16px;font-weight:500;line-height:1.3;box-shadow:0 4px 0 #c99a0066;margin-bottom:8px}
+.clue .who{display:inline-block;background:var(--coral);color:#fff;border-radius:99px;padding:0 12px;margin-bottom:1px;font-weight:700;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{position:relative;font-family:inherit;background:#fff;border:5px solid #fff;border-radius:22px;padding:5px 4px 6px;cursor:pointer;box-shadow:0 4px 0 #04508f66;transition:transform .15s,background .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;height:128px}
+.card:hover:not(:disabled),.card:focus-visible{transform:translateY(-5px) rotate(-1deg);outline:3px solid var(--sun)}
+.card .pic{font-size:50px;line-height:1;height:66px;display:flex;align-items:center}
+.card .pic svg{height:100%;width:auto}
+.card .nm{font-weight:700;font-size:15px;color:var(--deep);margin-top:2px}
+.card .mk{position:absolute;top:-12px;right:-6px;width:38px;height:38px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;color:#fff;border:3px solid #fff}
+.card.ok{background:#c9f7da;border-color:var(--ok);animation:hop .5s}
+.card.ok .mk{display:flex;background:var(--ok)}
+.card.bad{background:#ffd3cf;border-color:var(--no);animation:shake .45s}
+.card.bad .mk{display:flex;background:var(--no)}
+.card:disabled{cursor:default}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@keyframes hop{40%{transform:translateY(-12px) scale(1.06)}}
+.fb{margin-top:6px;border-radius:12px;padding:4px 12px;font-size:13.5px;font-weight:500;line-height:1.35;display:none}
+.fb.show{display:block;animation:pop .3s}
+.fb.good{background:#c9f7da;border:3px solid var(--ok)}
+.fb.try{background:#ffe1de;border:3px solid var(--no)}
+#next{margin-top:4px;font-size:18px;padding:2px 28px}
+.score{font-size:44px;font-weight:700;color:var(--deep);line-height:1}
+.score small{font-size:.4em;color:#5a7f99}
+.stars{font-size:26px;margin:0}
+.msg{font-size:19px;font-weight:700;color:#d6336c;margin:4px 0}
+#rv{max-height:100px;overflow-y:auto;margin-top:4px}
+#rv h2{font-size:16px!important;margin:3px 0 0!important}
+#rv .box{font-size:12.5px;padding:4px 10px;margin:3px 0}
+.cf{position:fixed;top:-30px;z-index:50;pointer-events:none;font-size:22px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sea" aria-hidden="true">
+<svg class="shark" viewBox="0 0 120 60"><path d="M4 30 C30 6 74 6 100 26 L118 10 L112 32 L118 52 L98 38 C70 56 30 54 4 30Z" fill="#5fa8d3" stroke="#fff" stroke-width="3"/><path d="M52 12 L60 -4 L70 12Z" fill="#5fa8d3" stroke="#fff" stroke-width="3"/><path d="M8 34 C30 50 70 50 98 36 C70 44 30 44 8 34Z" fill="#fff"/><circle cx="26" cy="27" r="3" fill="#08324f"/></svg>
+<svg class="floor" viewBox="0 0 800 90" preserveAspectRatio="none"><path d="M0 90V60q40-30 80-5t90-10 90 15 100-20 110 18 100-12 90 12 140-12V90Z" fill="#f4d58d"/><g fill="#ff6b9d"><path d="M60 62 q-10-30 0-45 q6 14 10 8 q4-16 12-10 q-6 24 4 47Z"/><path d="M560 66 q-8-34 4-50 q8 18 12 10 q6-14 12-6 q-8 26 2 46Z" fill="#ff9f43"/></g><g fill="#2fbf71"><path d="M200 70 q-20-30 0-60 q-6 30 10 40 q-6-24 8-40 q8 30-6 60Z"/><path d="M420 72 q-14-30 2-62 q-4 30 8 38 q0-20 10-34 q4 34-8 58Z"/><path d="M700 70 q-20-30 0-60 q-6 30 10 40 q-6-24 8-40 q8 30-6 60Z"/></g><g fill="#fff"><circle cx="330" cy="70" r="7"/><circle cx="345" cy="76" r="5"/></g></svg>
+</div>
+
+<main class="wrap"><div class="stage" id="stage">
+<!-- COVER -->
+<section class="page on" id="p0">
+  <h1>Siapakah Aku?</h1>
+  <div class="sub">Lembar Kerja Keanekaragaman Hayati</div>
+  <div class="tag">Ayo Jelajahi Alam Sekitar!</div>
+  <div class="hero" aria-hidden="true"><span>🪸</span><span>🦈</span><span>🐠</span></div>
+  <button class="btn" id="start">START</button>
+</section>
+
+<!-- TUJUAN -->
+<section class="page" id="p1">
+  <div class="panel">
+    <h2>🧭 Tujuan &amp; Petunjuk</h2>
+    <div class="box b1"><b>🎯 Tujuan Pembelajaran</b>Agar siswa dapat mengenal berbagai spesies hewan dan tumbuhan serta memahami pentingnya menjaga keanekaragaman hayati melalui permainan interaktif yang menyenangkan.</div>
+    <div class="box b2"><b>📖 Petunjuk Permainan</b>Bacalah ciri-ciri yang diberikan, lalu pilih gambar jawaban yang paling tepat. Setiap jawaban benar akan menambah poin. Selamat bermain dan jadilah penjelajah alam sejati!</div>
+    <button class="btn green" id="go">MULAI BERMAIN</button>
+  </div>
+</section>
+
+<!-- KUIS -->
+<section class="page" id="p2">
+  <div class="top"><div class="pill" id="no">Soal ke-1 dari 6</div><div class="pill" id="sc">⭐ 0 poin</div></div>
+  <div class="bar"><i id="pg"></i></div>
+  <div class="clue" id="clue"></div>
+  <div class="cards" id="cards"></div>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+  <button class="btn green" id="next" style="display:none">NEXT</button>
+</section>
+
+<!-- AKHIR -->
+<section class="page" id="p3">
+  <div class="panel">
+    <h2>🏆 Hasil Petualanganmu</h2>
+    <div class="stars" id="stars"></div>
+    <div class="score"><span id="fs">0</span> <small>/ 600 poin</small></div>
+    <div class="msg" id="fm"></div>
+    <p id="fd" style="font-size:16px"></p>
+    <div id="rv"></div>
+    <button class="btn" id="again">MAIN LAGI</button>
+  </div>
+</section>
+</div></main>
+
+<script>
+const jelly='<svg viewBox="0 0 80 100"><path d="M8 48C8 18 72 18 72 48Z" fill="#c58cff"/><circle cx="30" cy="38" r="4" fill="#fff"/><circle cx="50" cy="38" r="4" fill="#fff"/><g fill="none" stroke="#a45eea" stroke-width="5" stroke-linecap="round"><path d="M16 50q-6 14 0 26t0 20"/><path d="M30 50q6 14 0 26t0 20"/><path d="M44 50q-6 14 0 26t0 20"/><path d="M58 50q6 14 0 26t0 20"/></g></svg>';
+const cassava='<svg viewBox="0 0 100 100"><g fill="#2fbf71"><path d="M50 40C30 28 18 30 10 18 30 14 46 22 50 40Z"/><path d="M50 40C70 28 82 30 90 18 70 14 54 22 50 40Z"/><path d="M50 40C46 22 48 10 50 2 56 12 56 28 50 40Z"/></g><g fill="#b07a45" stroke="#7a4d22" stroke-width="2"><path d="M30 46C44 44 52 60 40 96 26 80 22 60 30 46Z"/><path d="M52 46C70 46 80 66 66 92 54 80 46 60 52 46Z"/></g><g fill="#f6e7cf"><path d="M33 52C40 54 44 66 38 80 32 70 30 60 33 52Z"/></g></svg>';
+const mangrove='<svg viewBox="0 0 100 100"><path d="M0 84h100v16H0Z" fill="#4fc3f7"/><g fill="none" stroke="#7a4d22" stroke-width="5" stroke-linecap="round"><path d="M50 60V40"/><path d="M50 56Q30 62 22 92"/><path d="M50 56Q70 62 78 92"/><path d="M50 58Q44 72 42 92"/><path d="M50 58Q56 72 58 92"/></g><circle cx="50" cy="28" r="22" fill="#2fa84f"/><circle cx="30" cy="38" r="14" fill="#3bc263"/><circle cx="70" cy="38" r="14" fill="#3bc263"/></svg>';
+const Q=[
+{c:"Aku termasuk hewan mamalia laut. Aku bernapas dengan paru-paru dan suka melompat di permukaan air.",a:[["🐋","Ikan Paus"],["🐟","Ikan Tuna"],[jelly,"Ubur-ubur"]],k:0,e:"Paus adalah mamalia laut yang bernapas dengan paru-paru, jadi harus naik ke permukaan untuk mengambil udara."},
+{c:"Aku hewan kecil yang bisa terbang dan menghisap nektar bunga berwarna-warni. Sayapku indah dan membantu penyerbukan.",a:[["🐝","Lebah"],["🪰","Lalat"],["🦋","Kupu-kupu"]],k:2,e:"Kupu-kupu bersayap indah dan membantu penyerbukan saat menghisap nektar bunga."},
+{c:"Aku tumbuhan yang hidup di sawah, berakar serabut, dan menghasilkan butiran yang menjadi makanan pokok di Indonesia.",a:[["🌾","Padi"],["🌽","Jagung"],[cassava,"Singkong"]],k:0,e:"Padi menghasilkan beras, makanan pokok sebagian besar masyarakat Indonesia."},
+{c:"Aku hewan langka dari Indonesia yang hanya ada di Pulau Komodo. Tubuhku besar seperti kadal raksasa dan memiliki lidah bercabang.",a:[["🐊","Buaya"],["🦎","Komodo"],['<span style="filter:hue-rotate(80deg) saturate(.7);font-size:.7em">🦎</span>',"Biawak"]],k:1,e:"Komodo adalah kadal terbesar di dunia dan satwa langka yang dilindungi."},
+{c:"Aku tumbuhan pantai yang akarnya tumbuh di air laut. Aku berguna untuk mencegah abrasi pantai dan menjadi tempat tinggal ikan kecil.",a:[["🌴","Pohon Kelapa"],[mangrove,"Hutan Mangrove / Bakau"],["🌿","Rumput Laut"]],k:1,e:"Akar mangrove menahan ombak dan lumpur, sekaligus menjadi rumah bagi ikan kecil."},
+{c:"Aku termasuk mamalia darat yang pintar dan memiliki rambut berwarna oranye kemerahan. Aku tinggal di atas pohon hutan Kalimantan dan Sumatra.",a:[["🦧","Orangutan"],["🐅","Harimau"],["🐘","Gajah"]],k:0,e:"Orangutan hidup di pohon hutan Kalimantan dan Sumatra. Mari jaga hutannya!"}
+];
+const $=id=>document.getElementById(id);
+let i=0,score=0,tried=false,actx,wrong=[];
+function show(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$('p'+n).classList.add('on');scrollTo(0,0)}
+function tone(f,d,t='sine',s=0){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),T=actx.currentTime+s;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.18,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(g);g.connect(actx.destination);o.start(T);o.stop(T+d)}catch(e){}}
+const sfx={ok(){[523,659,784,1047].forEach((f,n)=>tone(f,.25,'triangle',n*.09))},no(){tone(220,.2,'sawtooth');tone(165,.3,'sawtooth',.15)},win(){[523,659,784,1047,1319].forEach((f,n)=>tone(f,.3,'triangle',n*.12))}};
+function confetti(){const E=['🎉','⭐','🫧','🐠','✨','🐚','💙'];for(let n=0;n<36;n++){const c=document.createElement('div');c.className='cf';c.textContent=E[n%E.length];c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.6+'s';c.style.fontSize=16+Math.random()*20+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+function load(){
+  const q=Q[i];tried=false;
+  $('no').textContent=`Soal ke-${i+1} dari ${Q.length}`;$('sc').textContent=`⭐ ${score} poin`;$('pg').style.width=(i/Q.length*100)+'%';
+  $('clue').innerHTML=`<span class="who">Siapakah Aku?</span><br>${q.c}`;
+  $('fb').className='fb';$('next').style.display='none';
+  $('next').textContent=i===Q.length-1?'LIHAT HASIL':'NEXT';
+  const box=$('cards');box.innerHTML='';
+  q.a.forEach((a,n)=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<span class="mk"></span><span class="pic">${a[0]}</span><span class="nm">${a[1]}</span>`;b.onclick=()=>pick(n,b);box.appendChild(b)});
+}
+function pick(n,b){
+  const q=Q[i],fb=$('fb');
+  if(n===q.k){
+    b.classList.add('ok');b.querySelector('.mk').textContent='✓';
+    document.querySelectorAll('.card').forEach(c=>c.disabled=true);
+    if(!tried){score+=100;$('sc').textContent=`⭐ ${score} poin`}
+    fb.className='fb show good';
+    fb.innerHTML=`🎉 <b>${tried?'Benar!':'Hebat! +100 poin'}</b> Jawabannya <b>${q.a[q.k][1]}</b>. ${q.e}`;
+    sfx.ok();confetti();$('pg').style.width=((i+1)/Q.length*100)+'%';$('next').style.display='inline-block';
+  }else{
+    b.classList.add('bad');b.querySelector('.mk').textContent='✗';
+    document.querySelectorAll('.card').forEach(c=>c.disabled=true);
+    wrong.push({n:i,pilih:q.a[n][1]});
+    fb.className='fb show try';fb.innerHTML='🤔 <b>Belum tepat.</b> Tidak apa-apa, ayo lanjut ke soal berikutnya! Penjelasannya ada di akhir.';sfx.no();
+    $('pg').style.width=((i+1)/Q.length*100)+'%';
+    setTimeout(()=>{i++;i<Q.length?load():finish()},1600);
+  }
+}
+function finish(){
+  show(3);$('fs').textContent=score;
+  const s=score/100,st=s>=5?3:s>=3?2:1;
+  $('stars').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);
+  $('fm').textContent=s===6?'Hebat! Kamu Penjelajah Alam Sejati!':s>=4?'Keren! Kamu hampir jadi Penjelajah Alam Sejati!':s>=2?'Bagus! Ayo belajar lagi, kamu pasti bisa!':'Semangat! Yuk coba lagi dan kenali alam sekitar!';
+  $('fd').textContent='Ingat, menjaga keanekaragaman hayati berarti menjaga rumah semua makhluk hidup.';
+  $('rv').innerHTML=wrong.length?'<h2 style="margin-top:18px">📝 Yuk, Pelajari Lagi</h2>'+wrong.map(w=>{const q=Q[w.n];return `<div class="box b2"><b>Soal ke-${w.n+1}: ${q.a[q.k][1]}</b>Jawabanmu: ${w.pilih} ✗<br>${q.e}</div>`}).join(''):'';
+  if(s>=4){sfx.win();confetti()}
+}
+$('start').onclick=()=>{tone(660,.15);show(1)};
+$('go').onclick=()=>{i=0;score=0;wrong=[];show(2);load()};
+$('next').onclick=()=>{i++;i<Q.length?load():finish()};
+$('again').onclick=()=>{i=0;score=0;wrong=[];show(0)};
+function fit(){const k=Math.min(innerWidth/800,innerHeight/450),st=$('stage');st.style.transform='scale('+k+')';st.style.left=(innerWidth-800*k)/2+'px';st.style.top=(innerHeight-450*k)/2+'px'}
+addEventListener('resize',fit);fit();
+(function(){const s=$('sea');for(let n=0;n<18;n++){const b=document.createElement('div');b.className='bub';const z=8+Math.random()*26;b.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${8+Math.random()*12}s;animation-delay:${-Math.random()*14}s`;s.appendChild(b)}})();
+</script>
+</body>
+</html>
